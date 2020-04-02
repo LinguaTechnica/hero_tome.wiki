@@ -77,6 +77,45 @@ server {
 Reload the server: `sudo service nginx reload` and go to your browser. You should be live!
 
 
+## 3: Production Configuration
+
+We're going to create a service that automatically manages our app to keep it running. First, disable debug mode on the app in your server.py
+
+Then, create a new file:
+
+`sudo vi /etc/systemd/system/myapp.service`
+
+...and paste the following (feel free to modify it to suit your app):
+
+```
+[Unit]
+Description=My App
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+Environment="LANG=en_US.UTF-8"
+Environment="LANGUAGE=en_US.UTF-8:"
+WorkingDirectory=/home/ubuntu/catapp/
+ExecStart=/bin/bash -c "source secrets.sh\
+&& source env/bin/activate\
+&& python3 server.py &>> flask.log"
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+...and finally, turn the service on: 
+
+```
+sudo service myapp enable
+sudo service myapp start
+```
+
+SUCCESS!
+
 # Troubleshooting
 
 Try these tips if you encounter any of these scenarios.
