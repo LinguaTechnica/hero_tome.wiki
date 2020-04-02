@@ -1,0 +1,110 @@
+# Deployment for Flask Using AWS Lightsail
+
+Follow the steps below.
+
+
+## 1: Server Setup
+
+Create a new instance of Ubuntu 18 on Lightsail. You'll be able to create a script to set it up. Copy and paste this:
+
+```bash
+hostnamectl set-hostname aws
+sed '1s/$/ aws/' -i /etc/hosts
+apt-get update
+apt-get upgrade
+apt-get install -y postgresql
+sudo -u postgres createuser -s ubuntu
+apt-get install -y python3.6 python3.6-dev
+apt-get install -y python3-pip python3-venv
+echo export VIRTUALENV_PYTHON=/usr/bin/python3.6 > /etc/profile.d/virtualenv_python.sh
+```
+
+Next, download your SSH key from your Accounts menu. Copy it to the `.ssh/` directory. Then set the permissions on it: `chmod 500 .ssh/aws.pem`
+
+Go to the Lightsail dashboard and click on the instance of your server. Copy the IP address. Then create an ssh config file and add the following:
+
+```
+Host awshb
+    HostName PASTE THE IP ADDRESS HERE
+    User ubuntu
+    IdentityFile ~/.ssh/aws.pem
+    IdentitiesOnly=yes
+```
+
+Finally, you can login to your new server: `ssh awshb`
+
+You'll see a new prompt with `ubuntu@aws$`, which confirms you're on the server command prompt. Test that the setup script was successful by checking the env variable you created earlier: `echo $VIRTUALENV_PYTHON`
+
+Check everything out and make sure it's installed with the following commands:
+```bash
+python3 --version
+psql postgres
+virtualenv
+```
+
+If they aren't installed, do it manually for each one you need:
+
+```bash
+
+sudo apt install postgresql python3-venv python3-pip
+sudo -u postgres createuser -s ubuntu
+```
+
+## 2: App Setup
+
+First, login to your server. Then set up your app like you usually would on any other computer:
+
+1. Clone
+2. Setup environment
+3. Install dependencies
+4. Create database
+5. Seed the database with data.
+
+If you have `secrets.sh`, use `scp` to copy it to the server. Else go to the next part.
+
+Install nginx: `sudo apt install -y nginx`. Once that's done visit the IP address for your server and see a welcome message. It's working!
+
+Finally, let's configure the proxy server. Create a new file:
+`sudo vi /etc/nginx/sites-enabled/myapp.conf` and paste the following:
+
+```
+server {
+  listen 80 default_server;
+  location / { proxy_pass http://127.0.0.1:5000; }
+}
+```
+
+Reload the server: `sudo service nginx reload` and go to your browser. You should be live!
+
+
+# Troubleshooting
+
+Try these tips if you encounter any of these scenarios.
+
+### Error: `Too many authentication failures`
+
+Make sure you've used the SSH config provided above. Having multiple ssh keys in the `.ssh/` directory means the ssh client will try to connect using any of them until the login is successful. Using the config file will stop it from doing this.
+
+
+### Error: `Permissions 0750 for '.../.ssh/aws.pem' are too open.`
+
+You haven't correctly set the permissions on the key file. Run `chmod 500 .ssh/aws.pem` and try logging in again.
+
+
+### Error: ` E: Could not get lock /var/lib/dpkg/lock - open (11: Resource temporarily unavailable)`
+
+You'll see this error if you try to install or update new packages. Try the following:
+
+```bash
+# Get the PID
+sudo lsof /var/lib/dpkg/lock
+
+# Check to see if that process is active
+ps cax | grep PID 
+
+# If it's active, do the following:
+sudo kill -9 PID  
+sudo rm /var/lib/dpkg/lock
+sudo rm /var/lib/dpkg/lock-frontend  # ONLY needed if it exists
+sudo dpkg --configure -a
+```
