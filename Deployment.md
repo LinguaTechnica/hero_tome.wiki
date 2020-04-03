@@ -61,7 +61,9 @@ First, login to your server. Then set up your app like you usually would on any 
 5. Seed the database with data.
 
 __2: Copy Environment Variables__
-If you have `secrets.sh`, use `scp` to copy it to the server: `scp -i ~/.ssh/aws.pem mylaptop/projects/secrets.sh ubuntu@1.2.3.4:project/path/`. Else go to the next part. 
+If you have `secrets.sh`, use `scp` to copy it to the server: `scp mylaptop/projects/secrets.sh aws:project/path/`. *Note that this command uses the SSH config name, 'aws'!*
+
+Else go to the next part. 
 
 __3: Nginx__
 Install nginx: `sudo apt install -y nginx`. Once that's done visit the IP address for your server and see a welcome message. It's working!
