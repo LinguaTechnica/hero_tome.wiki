@@ -3,7 +3,7 @@
 Follow the steps below.
 
 
-## 1: Server Setup
+## Part I: Server Setup
 
 Create a new instance of Ubuntu 18 on Lightsail. You'll be able to create a script to set it up. Copy and paste this:
 
@@ -17,10 +17,12 @@ echo export VIRTUALENV_PYTHON=/usr/bin/python3.6 > /etc/profile.d/virtualenv_pyt
 ```
 > NOTE: `/etc/hosts` should have as its first line `127.0.0.1 localhost aws` and should already be setup. 
 
+__2: AWS Key and IP__
 Next, download your SSH key from your Accounts menu. Copy it to the `.ssh/` directory. Then set the permissions on it: `chmod 500 .ssh/aws.pem`
 
 Go to the Lightsail dashboard and click on the instance of your server. Copy the IP address. Then create an ssh config file and add the following:
 
+__3: SSH Config__
 ```
 Host awshb
     HostName PASTE THE IP ADDRESS HERE
@@ -28,7 +30,7 @@ Host awshb
     IdentityFile ~/.ssh/aws.pem
     IdentitiesOnly=yes
 ```
-
+__4: Login__
 Finally, you can login to your new server: `ssh awshb`
 
 You'll see a new prompt with `ubuntu@aws$`, which confirms you're on the server command prompt. Test that the setup script was successful by checking the env variable you created earlier: `echo $VIRTUALENV_PYTHON`
@@ -48,7 +50,7 @@ sudo apt install postgresql python3-venv python3-pip
 sudo -u postgres createuser -s ubuntu
 ```
 
-## 2: App Setup
+## Part II: App Setup
 
 First, login to your server. Then set up your app like you usually would on any other computer:
 
@@ -58,8 +60,10 @@ First, login to your server. Then set up your app like you usually would on any 
 4. Create database
 5. Seed the database with data.
 
+__2: Copy Environment Variables__
 If you have `secrets.sh`, use `scp` to copy it to the server: `scp -i ~/.ssh/aws.pem mylaptop/projects/secrets.sh ubuntu@1.2.3.4:project/path/`. Else go to the next part. 
 
+__3: Nginx__
 Install nginx: `sudo apt install -y nginx`. Once that's done visit the IP address for your server and see a welcome message. It's working!
 
 Finally, let's configure the proxy server. Create a new file:
@@ -75,7 +79,7 @@ server {
 Reload the server: `sudo service nginx reload` and go to your browser. You should be live!
 
 
-## 3: Production Configuration
+## Part III: Production Configuration
 
 We're going to create a service that automatically manages our app to keep it running. First, disable debug mode on the app in your server.py
 
