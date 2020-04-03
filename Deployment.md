@@ -9,7 +9,7 @@ Create a new instance of Ubuntu 18 on Lightsail. You'll be able to create a scri
 
 ```bash
 hostnamectl set-hostname aws
-sed '1s/$/ aws/' -i /etc/hosts
+sed '1s/$/ aws/' -i /etc/hosts  # not sure this is necessary; replaces all lines in etc/hosts with aws?
 apt-get update
 apt-get upgrade
 apt-get install -y postgresql
@@ -60,7 +60,7 @@ First, login to your server. Then set up your app like you usually would on any 
 4. Create database
 5. Seed the database with data.
 
-If you have `secrets.sh`, use `scp` to copy it to the server. Else go to the next part.
+If you have `secrets.sh`, use `scp` to copy it to the server: `scp -i ~/.ssh/aws.pem mylaptop/projects/secrets.sh ubuntu@1.2.3.4:project/path/`. Else go to the next part. 
 
 Install nginx: `sudo apt install -y nginx`. Once that's done visit the IP address for your server and see a welcome message. It's working!
 
