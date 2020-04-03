@@ -9,15 +9,13 @@ Create a new instance of Ubuntu 18 on Lightsail. You'll be able to create a scri
 
 ```bash
 hostnamectl set-hostname aws
-sed '1s/$/ aws/' -i /etc/hosts  # not sure this is necessary; replaces all lines in etc/hosts with aws?
-apt-get update
-apt-get upgrade
-apt-get install -y postgresql
+apt-get update -y
+apt-get upgrade -y
+apt-get install -y postgresql python3.6 python3-pip python3-venv
 sudo -u postgres createuser -s ubuntu
-apt-get install -y python3.6 python3.6-dev
-apt-get install -y python3-pip python3-venv
 echo export VIRTUALENV_PYTHON=/usr/bin/python3.6 > /etc/profile.d/virtualenv_python.sh
 ```
+> NOTE: `/etc/hosts` should have as its first line `127.0.0.1 localhost aws` and should already be setup. 
 
 Next, download your SSH key from your Accounts menu. Copy it to the `.ssh/` directory. Then set the permissions on it: `chmod 500 .ssh/aws.pem`
 
