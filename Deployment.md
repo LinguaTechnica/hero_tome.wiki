@@ -65,9 +65,16 @@ First, login to your server. Then set up your app like you usually would on any 
 5. Seed the database with data.
 
 __2: Copy Environment Variables__
-If you have `secrets.sh`, use `scp` to copy it to the server: `scp mylaptop/projects/secrets.sh awshb:project/path/`. *Note that this command uses the SSH config name, 'awshb'!*
+If you have credentials or other sensitive data that your app requires to work, your options are:
+- Use a `secrets.sh` that you can copy to the server.
+- Place the variables into the environment of your AWS instance.
 
-Else go to the next part. 
+If you have `secrets.sh`, use `scp` to copy it to the server: `scp mylaptop/projects/secrets.sh awshb:project/path/`. *Note that this command uses the SSH config name, 'awshb'!*
+ 
+To use the AWS instance environment, login to the server and open the `.bashrc` file. The same variables that you have in `secrets.sh` can be placed inside this file. 
+
+Either of these approaches is fine, they do the same thing.
+
 
 __3: Nginx__
 Install nginx: `sudo apt install -y nginx`. Once that's done visit the IP address for your server and see a welcome message. It's working!
