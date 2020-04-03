@@ -20,7 +20,7 @@ echo export VIRTUALENV_PYTHON=/usr/bin/python3.6 > /etc/profile.d/virtualenv_pyt
 __2: AWS Key and IP__
 Next, download your SSH key from your Accounts menu. Copy it to the `.ssh/` directory. Then set the permissions on it: `chmod 500 .ssh/aws.pem`
 
-Go to the Lightsail dashboard and click on the instance of your server. Copy the IP address. Then create an ssh config file and add the following:
+Go to the Lightsail dashboard and click on the instance of your server. Copy the IP address. Then create an ssh config file: `~/.ssh/config`. Add the following:
 
 __3: SSH Config__
 ```
@@ -61,7 +61,7 @@ First, login to your server. Then set up your app like you usually would on any 
 5. Seed the database with data.
 
 __2: Copy Environment Variables__
-If you have `secrets.sh`, use `scp` to copy it to the server: `scp mylaptop/projects/secrets.sh aws:project/path/`. *Note that this command uses the SSH config name, 'aws'!*
+If you have `secrets.sh`, use `scp` to copy it to the server: `scp mylaptop/projects/secrets.sh awshb:project/path/`. *Note that this command uses the SSH config name, 'awshb'!*
 
 Else go to the next part. 
 
@@ -69,7 +69,7 @@ __3: Nginx__
 Install nginx: `sudo apt install -y nginx`. Once that's done visit the IP address for your server and see a welcome message. It's working!
 
 Finally, let's configure the proxy server. Create a new file:
-`sudo vi /etc/nginx/sites-enabled/myapp.conf` and paste the following:
+`sudo nano /etc/nginx/sites-enabled/myapp.conf` and paste the following:
 
 ```
 server {
@@ -87,7 +87,7 @@ We're going to create a service that automatically manages our app to keep it ru
 
 Then, create a new file:
 
-`sudo vi /etc/systemd/system/myapp.service`
+`sudo nano /etc/systemd/system/myapp.service`
 
 ...and paste the following (feel free to modify it to suit your app):
 
