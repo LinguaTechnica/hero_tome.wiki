@@ -1,6 +1,8 @@
 # Deployment for Flask Using AWS Lightsail
 
-Follow the steps below.
+Follow the steps below and use the Troubleshooting section if you run into errors. 
+
+Windows users, see the troubleshooting section at the bottom of this file!
 
 
 ## Part I: Server Setup
@@ -23,6 +25,8 @@ Next, download your SSH key from your Accounts menu. Copy it to the `.ssh/` dire
 Go to the Lightsail dashboard and click on the instance of your server. Copy the IP address. Then create an ssh config file: `~/.ssh/config`. Add the following:
 
 __3: SSH Config__
+Windows users should skip this step because you may not have the option to do this.
+
 ```
 Host awshb
     HostName PASTE THE IP ADDRESS HERE
@@ -151,3 +155,8 @@ sudo rm /var/lib/dpkg/lock
 sudo rm /var/lib/dpkg/lock-frontend  # ONLY needed if it exists
 sudo dpkg --configure -a
 ```
+
+### Windows Users
+
+* To use SSH on windows, you may have to use [PuTTy](https://www.putty.org/). 
+
